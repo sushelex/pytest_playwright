@@ -1,0 +1,32 @@
+import re
+from playwright.sync_api import Page, expect
+
+
+def test_example(page: Page) -> None:
+    page.goto("https://www.redbus.in/")
+    page.get_by_role("button", name=" From").click()
+    page.get_by_role("button", name=" From  From Popular Cities").click()
+    page.get_by_role("button", name=" From  From Popular Cities").click()
+    page.goto("https://www.redbus.in/bus-tickets/hyderabad-to-pune?fromCityName=Hyderabad&fromCityId=124&srcCountry=India&fromCityType=CITY&toCityName=Pune&toCityId=130&destCountry=India&toCityType=CITY&onward=15-Jun-2025&doj=15-Jun-2025&ref=home")
+    page.locator("[id=\"\\32 6388207\"]").get_by_role("button", name="View seats").click()
+    page.locator("#U1").click()
+    page.get_by_text("3. Passenger Info").click()
+    page.get_by_text("Board/Drop point").click()
+    page.locator("div").filter(has_text=re.compile(r"^21:15GachibowliNear Gachibowli Stadium$")).locator("label").click()
+    page.get_by_text("3. Passenger Info").click()
+    page.get_by_text("3. Passenger Info").click()
+    page.get_by_text("3. Passenger Info").click()
+    page.locator("div").filter(has_text=re.compile(r"^08:3016 JunHinje WadiHinje Wadi, Wakad Police Chowkey, Near Om Sri Sai Nursery$")).locator("label").click()
+    page.get_by_role("textbox", name="Email ID").click()
+    page.get_by_role("textbox", name="Email ID").fill("sushelex@gmail.com")
+    page.get_by_role("textbox", name="Email ID").press("Tab")
+    page.get_by_placeholder("Phone").fill("8871776327")
+    page.get_by_role("textbox", name="State of Residence").click()
+    page.locator("div").filter(has_text=re.compile(r"^Telangana$")).first.click()
+    page.get_by_role("textbox", name="Name").click()
+    page.get_by_role("textbox", name="Name").fill("sushil")
+    page.get_by_role("spinbutton", name="Age").click()
+    page.get_by_role("spinbutton", name="Age").fill("36")
+    page.locator("div").filter(has_text=re.compile(r"^Male$")).click()
+    page.locator("#fcConfirmText label").click()
+    page.locator("#insuranceConfirmText label").click()
